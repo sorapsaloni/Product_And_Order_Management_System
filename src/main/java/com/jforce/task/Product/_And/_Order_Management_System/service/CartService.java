@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.jforce.task.Product._And._Order_Management_System.dtos.request.CartItemsRequestdto;
 import com.jforce.task.Product._And._Order_Management_System.dtos.response.CartItemResponsedto;
@@ -21,7 +22,6 @@ import com.jforce.task.Product._And._Order_Management_System.repository.CartRepo
 import com.jforce.task.Product._And._Order_Management_System.repository.ProductRepository;
 import com.jforce.task.Product._And._Order_Management_System.repository.UserRepository;
 
-import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -61,14 +61,11 @@ public class CartService {
                 .orElse(null);
 
         if (cartItems == null) {
-
             cartItems = new CartItems();
             cartItems.setCart(cart);
             cartItems.setProduct(product);
             cartItems.setQuantity(cartItemsRequestdto.getQuantity());
-
         } else {
-
             cartItems.setQuantity(
                     cartItems.getQuantity() + cartItemsRequestdto.getQuantity());
         }
@@ -107,7 +104,6 @@ public class CartService {
                 .orElseThrow(() -> new CartNotFoundException("Cart item not found"));
 
         cartItems.setQuantity(cartItemsRequestdto.getQuantity());
-
         cartItemsRepository.save(cartItems);
 
         return getCart(userId);
@@ -134,18 +130,15 @@ public class CartService {
     private CartResponsedto mapCartToResponse(Cart cart) {
 
         List<CartItems> items =
-                cartItemsRepository.findByCart_Id(cart.getId());
+                cartItemsRepository.findByCartIdWithProduct(cart.getId());
 
         List<CartItemResponsedto> itemDtos = items.stream()
                 .map(item -> {
-
                     CartItemResponsedto cartItemResponsedto =
                             modelMapper.map(item, CartItemResponsedto.class);
 
                     cartItemResponsedto.setProductId(item.getProduct().getId());
-
                     cartItemResponsedto.setProductName(item.getProduct().getName());
-
                     cartItemResponsedto.setPrice(item.getProduct().getPrice());
 
                     BigDecimal subtotal = item.getProduct().getPrice()
@@ -162,7 +155,6 @@ public class CartService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         CartResponsedto cartResponsedto = new CartResponsedto();
-
         cartResponsedto.setId(cart.getId());
         cartResponsedto.setUserId(cart.getUser().getId());
         cartResponsedto.setCartItems(itemDtos);

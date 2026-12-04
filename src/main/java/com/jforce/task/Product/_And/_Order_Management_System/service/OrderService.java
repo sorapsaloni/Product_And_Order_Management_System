@@ -48,7 +48,7 @@ public class OrderService {
         }
 
         List<CartItems> cartItems =
-                cartItemsRepository.findByCart_Id(cart.getId());
+                cartItemsRepository.findByCartIdWithProduct(cart.getId());
 
         if (cartItems.isEmpty()) {
             throw new IllegalArgumentException("Cart is empty");
@@ -79,7 +79,6 @@ public class OrderService {
 
         // CREATE ORDER
         Order order = new Order();
-
         order.setUser(cart.getUser());
         order.setOrderDate(LocalDateTime.now());
         order.setTotalAmount(totalAmount);
@@ -92,7 +91,6 @@ public class OrderService {
             Product product = cartItem.getProduct();
 
             OrderItems orderItem = new OrderItems();
-
             orderItem.setOrder(savedOrder);
             orderItem.setProduct(product);
             orderItem.setQuantity(cartItem.getQuantity());
@@ -117,7 +115,7 @@ public class OrderService {
     private OrderResponsedto mapOrderToResponse(Order order) {
 
         List<OrderItems> orderItems =
-                orderItemsRepository.findByOrder_Id(order.getId());
+                orderItemsRepository.findByOrderIdWithProduct(order.getId());
 
         List<OrderItemResponsedto> itemDtos = new ArrayList<>();
 
