@@ -1,6 +1,6 @@
 package com.jforce.task.Product._And._Order_Management_System.dtos.request;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,11 +13,11 @@ import lombok.Setter;
 @AllArgsConstructor
 public class CartItemsRequestdto {
 	
-	@NotBlank
+	@NotNull
 	@Positive
 	private Long productId; 
 	
-	@NotBlank
+	@NotNull
 	@Positive
 	private Integer quantity; 
 

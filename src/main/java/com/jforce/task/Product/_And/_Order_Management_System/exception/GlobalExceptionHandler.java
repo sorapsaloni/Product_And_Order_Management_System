@@ -1,7 +1,4 @@
 package com.jforce.task.Product._And._Order_Management_System.exception;
-
-
-
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
@@ -23,10 +20,22 @@ public class GlobalExceptionHandler {
 	}
 	
 	@ExceptionHandler(ProductNotFoundException.class)
-	public ResponseEntity<Map<String, String>> handleProductNotFound(ProductNotFoundException ex) {
+	public ResponseEntity<Map<String, String>> handleProductNotFound(ProductNotFoundException productNotFoundException) {
 
 	    return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	            .body(Map.of("error", ex.getMessage()));
+	            .body(Map.of("error", productNotFoundException.getMessage()));
+	}
+	
+	@ExceptionHandler(CartNotFoundException.class) 
+	public ResponseEntity<Map<String, String>> handleCartNotFound(CartNotFoundException cartNotFoundException) {
+		return ResponseEntity.status(HttpStatus.NOT_FOUND)
+				.body(Map.of("error", cartNotFoundException.getMessage())); 
+	}
+	
+	public ResponseEntity<Map<String, String>> handleIllegalArgumnet(IllegalArgumentException illegalArgumentException) {
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+				.body(Map.of("error", illegalArgumentException.getMessage())); 
 	}
 
 }
+
