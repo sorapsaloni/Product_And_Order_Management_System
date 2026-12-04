@@ -32,9 +32,18 @@ public class GlobalExceptionHandler {
 				.body(Map.of("error", cartNotFoundException.getMessage())); 
 	}
 	
+	@ExceptionHandler(IllegalArgumentException.class)
 	public ResponseEntity<Map<String, String>> handleIllegalArgumnet(IllegalArgumentException illegalArgumentException) {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST)
 				.body(Map.of("error", illegalArgumentException.getMessage())); 
+	}
+	
+	@ExceptionHandler(InsufficientQuantityException.class)
+	public ResponseEntity<Map<String, String>> handleInsufficientQuantity(
+	        InsufficientQuantityException ex) {
+
+	    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+	            .body(Map.of("error", ex.getMessage()));
 	}
 
 }

@@ -23,4 +23,6 @@ public class UserRequestdto {
 	@NotBlank
 	private String password; 
 
+	@NotBlank
+    private String role;
 }
